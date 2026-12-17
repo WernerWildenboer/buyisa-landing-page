@@ -21,8 +21,8 @@ function HeroFlow() {
     const addBtn = root.querySelector<HTMLElement>(".bz-btn.primary")!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>(".bz-btn")];
     const done = doneRef.current!;
-    const ADDED = "✓ Added by Sipho · Nothing goes to the retailer until you send it.";
-    const LET_GO = "Let go by Sipho · Nothing sent, nothing lost.";
+    const ADDED = "✓ Added to your claim pack. Nothing is sent until you approve.";
+    const LET_GO = "Let go. Nothing is sent.";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timers: number[] = [];
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
@@ -52,15 +52,14 @@ function HeroFlow() {
       });
       at(2200, () => rows[0].classList.add("ok"));
       at(2900, () => rows[1].classList.add("ok"));
-      at(3600, () => rows[2].classList.add("ok"));
-      at(4200, () => verdict.classList.add("show"));
-      at(5000, () => {
+      at(3700, () => verdict.classList.add("show"));
+      at(4700, () => {
         steps[1].classList.add("done");
         steps[2].classList.add("on");
       });
-      at(6800, () => addBtn.classList.add("pressed"));
-      at(7200, () => decide.classList.add("decided"));
-      at(11500, play); // loop
+      at(6400, () => addBtn.classList.add("pressed"));
+      at(6800, () => decide.classList.add("decided"));
+      at(11000, play); // loop
     }
 
     // Clicking a button ends the demo in its final state, showing the choice that was made.
@@ -121,16 +120,15 @@ function HeroFlow() {
             <div className="bz-wire" />
           </div>
           <div>
-            <div className="bz-label">Deduction comes in</div>
+            <div className="bz-label">Retailer deducted</div>
             <div className="bz-content">
               <div className="bz-remit">
-                <span className="bz-chip">Remittance advice</span>
-                <span className="bz-meta">DC North · 12 Dec</span>
                 <div>
                   <h4>Short delivery</h4>
-                  <small>Invoice #20931 · 40 cases short</small>
+                  <small>Invoice #20931</small>
                 </div>
                 <div className="bz-amt">−R18,400</div>
+                <p className="bz-claim">Retailer says: 40 of 240 cases missing</p>
               </div>
             </div>
           </div>
@@ -143,26 +141,21 @@ function HeroFlow() {
             <div className="bz-wire" />
           </div>
           <div>
-            <div className="bz-label">Buyisa checks the paperwork</div>
+            <div className="bz-label">Buyisa checks your paperwork</div>
             <div className="bz-content">
               <div className="bz-checks">
                 <div className="bz-row">
                   <div className="bz-tick" aria-hidden="true">✓</div>
-                  <span className="bz-src">Invoice</span>
-                  <span>#20931 · 240 cases · R110,400</span>
-                </div>
-                <div className="bz-row">
-                  <div className="bz-tick" aria-hidden="true">✓</div>
                   <span className="bz-src">Signed POD</span>
-                  <span>240 cases received, signed 3 Dec</span>
+                  <span>All 240 cases received</span>
                 </div>
                 <div className="bz-row">
                   <div className="bz-tick" aria-hidden="true">✓</div>
-                  <span className="bz-src">Trading terms</span>
-                  <span>Dispute window: 21 days left</span>
+                  <span className="bz-src">Deadline</span>
+                  <span>21 days left to dispute</span>
                 </div>
               </div>
-              <div className="bz-verdict">Delivered in full. This deduction doesn’t hold up.</div>
+              <div className="bz-verdict">Your POD proves full delivery. This deduction is wrong.</div>
             </div>
           </div>
         </div>
@@ -178,20 +171,17 @@ function HeroFlow() {
               <div className="bz-decide">
                 <div className="bz-decide-head">
                   <span className="bz-pill">Recoverable: R18,400</span>
-                  <span className="bz-who">Sipho (Finance)</span>
                 </div>
-                <div className="bz-q">Add to your claim pack?</div>
-                <div className="bz-why">Evidence attached: invoice and signed POD.</div>
                 <div className="bz-btns">
                   <button className="bz-btn primary" type="button">
-                    Add to claim
+                    Add to claim pack
                   </button>
                   <button className="bz-btn" type="button">
                     Let it go
                   </button>
                 </div>
                 <div className="bz-done" ref={doneRef} aria-live="polite">
-                  ✓ Added by Sipho · Nothing goes to the retailer until you send it.
+                  ✓ Added to your claim pack. Nothing is sent until you approve.
                 </div>
               </div>
             </div>
@@ -210,28 +200,25 @@ export default function Hero() {
           <p className="eyebrow">
             <span className="eyebrow__dot" /> For suppliers to Shoprite, Pick n Pay, Spar and Woolworths
           </p>
+          {/* One sentence per line: the break always falls after "take." */}
           <h1>
-            Get back what retailers take. <em>Without the fight.</em>
+            <span>Get back what retailers take.</span> <em>Without the fight.</em>
           </h1>
           <p className="hero__lede">
-            Buyisa checks every deduction on your remittances against your invoices, delivery notes and promo
-            agreements. It shows you which ones are wrong and helps you claim them back.
+            Some retailer deductions are wrong. Buyisa finds them in your paperwork and helps you claim the money back.
           </p>
           <div className="hero__actions">
             <a className="button button--gold" href="#contact">
-              Get your free 12-month audit <Arrow />
+              Get your free audit <Arrow />
             </a>
             <a className="button button--outline" href={CONTACT.whatsappUrl} target="_blank" rel="noopener">
               <WhatsAppIcon />
               WhatsApp us
             </a>
-            <a className="text-link" href="#how-it-works">
-              See how it works <Arrow />
-            </a>
           </div>
+          <p className="hero__terms">Free audit of your last 12 months. You only pay if we recover money.</p>
           <p className="hero__note">
-            Works from the remittance advices, PODs and promo agreements you already export. Nothing to install. No
-            portal passwords.
+            Works from the remittances, PODs and promo agreements you already export. No portal passwords.
           </p>
         </div>
 

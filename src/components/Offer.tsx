@@ -3,7 +3,7 @@ import { CONTACT } from "../config";
 import { Arrow, WhatsAppIcon } from "./Icons";
 
 const RETAILERS = ["Shoprite Checkers", "Pick n Pay", "Spar", "Woolworths", "Other"] as const;
-const SALES_BANDS = ["Under R20m", "R20m–R100m", "R100m–R500m", "Over R500m"] as const;
+const SALES_BANDS = ["Under R2m a month", "R2m – R10m a month", "R10m – R40m a month", "Over R40m a month"] as const;
 const CHANNELS = ["Retailer portal", "Email", "EDI", "Not sure"] as const;
 
 type FormValues = {
@@ -12,7 +12,7 @@ type FormValues = {
   email: string;
   phone: string;
   retailers: string[];
-  salesBand: string;
+  monthlySalesBand: string;
   remittanceChannel: string;
 };
 
@@ -25,12 +25,12 @@ const EMPTY: FormValues = {
   email: "",
   phone: "",
   retailers: [],
-  salesBand: "",
+  monthlySalesBand: "",
   remittanceChannel: "",
 };
 
 // Order matters: the first invalid field in this order gets focus.
-const FIELD_ORDER: FieldName[] = ["name", "company", "email", "phone", "retailers", "salesBand", "remittanceChannel"];
+const FIELD_ORDER: FieldName[] = ["name", "company", "email", "phone", "retailers", "monthlySalesBand", "remittanceChannel"];
 
 function validate(values: FormValues): Errors {
   const errors: Errors = {};
@@ -42,7 +42,7 @@ function validate(values: FormValues): Errors {
   if (!digits) errors.phone = "Please add a phone or WhatsApp number.";
   else if (digits.length < 9) errors.phone = "That number looks too short.";
   if (values.retailers.length === 0) errors.retailers = "Tick at least one retailer.";
-  if (!values.salesBand) errors.salesBand = "Please pick a rough range.";
+  if (!values.monthlySalesBand) errors.monthlySalesBand = "Please pick a rough range.";
   if (!values.remittanceChannel) errors.remittanceChannel = "Please pick one. “Not sure” is fine.";
   return errors;
 }
@@ -240,18 +240,18 @@ export default function Offer() {
                 <div className="audit-form__pair">
                   <div className="audit-form__field">
                     <label htmlFor="f-sales">
-                      Rough annual sales to retailers <span className="audit-form__req" aria-hidden="true">*</span>
+                      Rough monthly sales to retailers <span className="audit-form__req" aria-hidden="true">*</span>
                     </label>
                     <select
                       id="f-sales"
-                      data-field="salesBand"
-                      name="salesBand"
+                      data-field="monthlySalesBand"
+                      name="monthlySalesBand"
                       required
                       aria-required="true"
-                      aria-invalid={errors.salesBand ? true : undefined}
-                      aria-describedby={describedBy("salesBand")}
-                      value={values.salesBand}
-                      onChange={(event) => update("salesBand", event.target.value)}
+                      aria-invalid={errors.monthlySalesBand ? true : undefined}
+                      aria-describedby={describedBy("monthlySalesBand")}
+                      value={values.monthlySalesBand}
+                      onChange={(event) => update("monthlySalesBand", event.target.value)}
                     >
                       <option value="" disabled>
                         Choose a range
@@ -262,7 +262,7 @@ export default function Offer() {
                         </option>
                       ))}
                     </select>
-                    {fieldError("salesBand")}
+                    {fieldError("monthlySalesBand")}
                   </div>
                   <div className="audit-form__field">
                     <label htmlFor="f-channel">

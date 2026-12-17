@@ -4,7 +4,7 @@ const BUYISA_DOES = [
   "Reading your remittances",
   "Matching every deduction to its paperwork",
   "Flagging the wrong ones",
-  "Building the evidence pack",
+  "Building your claim pack",
   "Preparing the claim in each retailer’s format",
   "Tracking it until it’s paid back",
 ];

@@ -30,11 +30,11 @@ const formatPercentInput = (value: number) => (Number.isInteger(value) ? String(
 
 const FIELDS = {
   sales: {
-    label: "Annual sales to retailers",
+    label: "Monthly sales to retailers",
     prefix: "R",
-    min: 1_000_000,
-    max: 5_000_000_000,
-    range: { min: 5_000_000, max: 500_000_000, step: 5_000_000 },
+    min: 100_000,
+    max: 100_000_000,
+    range: { min: 500_000, max: 40_000_000, step: 100_000 },
     parse: parseDigits,
     format: formatDigits,
     inputMode: "numeric",
@@ -68,7 +68,7 @@ const FIELDS = {
 type Key = keyof typeof FIELDS;
 type Values = Record<Key, number>;
 
-const DEFAULTS: Values = { sales: 80_000_000, deductionPct: 2, wrongPct: 10 };
+const DEFAULTS: Values = { sales: 2_500_000, deductionPct: 2, wrongPct: 10 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
@@ -154,7 +154,8 @@ export default function Calculator() {
   const [values, setValues] = useState<Values>(DEFAULTS);
   const set = (key: Key) => (value: number) => setValues((current) => ({ ...current, [key]: value }));
 
-  const totalDeductions = values.sales * (values.deductionPct / 100);
+  const annualSales = values.sales * 12;
+  const totalDeductions = annualSales * (values.deductionPct / 100);
   const wrongDeductions = totalDeductions * (values.wrongPct / 100);
   const recovered = wrongDeductions * RECOVERY_RATE;
   const fee = recovered * FEE_RATE;
@@ -201,7 +202,7 @@ export default function Calculator() {
               <dd>{formatRand(recovered)}</dd>
             </div>
             <div>
-              <dt>Buyisa’s fee: 25% of what’s recovered</dt>
+              <dt>Buyisa’s fee, 25% of what’s recovered</dt>
               <dd>{formatRand(fee)}</dd>
             </div>
             <div className="calc-lines__keep">
@@ -214,8 +215,12 @@ export default function Calculator() {
             <summary>Show the maths</summary>
             <ol>
               <li>
-                {formatRand(values.sales)} × {formatPercent(values.deductionPct)} = {formatRand(totalDeductions)}
-                <span>Sales × deductions %: total deductions a year</span>
+                {formatRand(values.sales)} a month × 12 = {formatRand(annualSales)} a year
+                <span>Monthly sales × 12: annual sales</span>
+              </li>
+              <li>
+                {formatRand(annualSales)} × {formatPercent(values.deductionPct)} = {formatRand(totalDeductions)}
+                <span>Annual sales × deductions %: total deductions a year</span>
               </li>
               <li>
                 {formatRand(totalDeductions)} × {formatPercent(values.wrongPct)} = {formatRand(wrongDeductions)}

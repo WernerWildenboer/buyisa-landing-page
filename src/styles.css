@@ -16,10 +16,9 @@
   --gold: #f2b544; /* accent on dark, primary buttons (ink text on gold ≈ 8.7:1) */
   --gold-hover: #f8c869;
   --gold-soft: #fbe7bf;
-  --bronze: #8f5600; /* accent text on light (≈ 5.6:1 on paper) */
+  --bronze: #8f5600; /* small accent text on light: eyebrows, labels (≈ 5.6:1 on paper) */
+  --ochre: #a86a1c; /* large italic headline accents only (≈ 4.2:1: passes AA for large text, not body) */
 
-  --green: #0a6b5b; /* ticks on light */
-  --green-bright: #3fcf9b; /* ticks on dark */
   --coral: #d67160;
   --coral-text: #b24837;
 
@@ -181,7 +180,7 @@ main [id] { scroll-margin-top: 5.5rem; }
 .button--gold:hover { background: var(--gold-hover); }
 .button--outline { color: var(--ink); border-color: rgba(12, 31, 63, 0.24); background: #fff; }
 .button--outline:hover { border-color: var(--ink); }
-.button__icon { flex: none; color: #1f8f5b; }
+.button__icon { flex: none; color: currentColor; }
 
 .text-link {
   display: inline-flex;
@@ -225,7 +224,7 @@ h1, h2 {
 h2 { margin-bottom: 0; font-size: clamp(2.15rem, 3.8vw, 3.6rem); }
 /* Key words: italic, in the accent colour. A touch of extra tracking keeps the italic from crowding. */
 /* Manrope ships no italic face, so allow the browser to slant it here (root sets font-synthesis: none). */
-h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035em; color: var(--bronze); }
+h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035em; color: var(--ochre); }
 .section--ink h2 { color: var(--paper); }
 .section--ink h2 em { color: var(--gold); }
 
@@ -279,7 +278,10 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
 .hero__content { max-width: 640px; }
 .hero .eyebrow { margin-bottom: 1.75rem; }
-.hero h1 { margin-bottom: 2rem; font-size: clamp(2.75rem, 6vw, 5rem); }
+/* Sized so "Get back what retailers take." (≈12.6em wide) fits on one line: two lines in total. */
+.hero h1 { margin-bottom: 1.75rem; font-size: 3rem; }
+.hero h1 > span,
+.hero h1 > em { display: block; }
 .hero__lede {
   max-width: 46ch;
   margin-bottom: 2.5rem;
@@ -288,16 +290,11 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   font-weight: 500;
   line-height: 1.6;
 }
-/* The two buttons are a pair of equal size: side by side when both labels fit, otherwise stacked full-width. */
-.hero__actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.75rem), 1fr));
-  align-items: center;
-  gap: 0.75rem;
-}
-.hero__actions .button { min-height: 3.4rem; padding-inline: 1.25rem; font-size: 1rem; white-space: nowrap; }
-.hero__actions .text-link { grid-column: 1 / -1; justify-self: start; margin-top: 0.6rem; font-size: 1rem; }
-.hero__note { margin: 1.75rem 0 0; color: var(--muted); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
+/* Buttons sit side by side at their natural width; they stack only on mobile. */
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.hero__actions .button { min-height: 3.4rem; padding-inline: 1.6rem; font-size: 1rem; white-space: nowrap; }
+.hero__terms { margin: 1rem 0 0; color: var(--text); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
+.hero__note { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
 
 .hero__visual { display: grid; gap: 0.9rem; margin: 0; }
 
@@ -340,9 +337,9 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
 .bz-num{width:28px;height:28px;border-radius:50%;border:1.5px solid #3e5784;color:var(--muted);
   font:600 11px/25px var(--mono);text-align:center;background:var(--panel);z-index:1;transition:all .4s}
 .bz-wire{flex:1;width:2px;background:var(--line);margin:4px 0;position:relative;overflow:hidden;min-height:18px}
-.bz-wire::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleY(0);
+.bz-wire::after{content:"";position:absolute;inset:0;background:var(--muted);transform:scaleY(0);
   transform-origin:top;transition:transform .7s ease}
-.bz-step.on .bz-num{border-color:var(--green);color:var(--ink);background:var(--green)}
+.bz-step.on .bz-num{border-color:var(--text);color:var(--ink);background:var(--text)}
 .bz-step.done .bz-wire::after{transform:scaleY(1)}
 .bz-label{font:600 11px/28px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
   transition:color .4s}
@@ -354,11 +351,10 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
 /* step 1: remittance line */
 .bz-remit{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;
   display:grid;grid-template-columns:1fr auto;row-gap:6px;align-items:end}
-.bz-chip{justify-self:start;background:#e8e3d8;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
-.bz-meta{font:12px var(--mono);color:#5a6479;justify-self:end;align-self:center}
 .bz-remit h4{font-size:18px;line-height:1.15}
 .bz-remit small{display:block;font-size:13px;color:#5a6479;font-weight:500}
 .bz-amt{font-size:24px;font-weight:700;color:var(--red);letter-spacing:-.01em}
+.bz-claim{grid-column:1/-1;margin-top:4px;padding-top:10px;border-top:1px solid #e3ded2;font-size:13.5px;font-weight:600;color:var(--ink)}
 
 /* step 2: evidence rows */
 .bz-checks{display:grid;gap:8px}
@@ -373,20 +369,20 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
 .bz-verdict.show{opacity:1}
 
 /* step 3: decision */
-.bz-decide{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+/* Buttons and the confirmation share one grid cell, so the card keeps its height when they swap
+   (a height change would make the page jump while the loop plays). */
+.bz-decide{display:grid;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bz-btns,.bz-done{grid-area:2/1;transition:opacity .3s,visibility .3s}
 .bz-decide-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bz-pill{background:var(--amber);color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
-.bz-who{font-size:12px;color:var(--muted);margin-left:auto}
-.bz-q{margin-top:10px;font-weight:600;font-size:15px}
-.bz-why{margin-top:3px;font-size:13px;color:var(--muted)}
 .bz-btns{display:flex;gap:8px;margin-top:12px}
 .bz-btn{font:600 13px var(--sans);border-radius:999px;padding:8px 14px;border:1px solid #3e5784;
   background:transparent;color:var(--text);cursor:pointer;transition:all .25s}
 .bz-btn.primary{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.bz-btn.pressed{transform:scale(.96);box-shadow:0 0 0 4px rgba(95,208,155,.35)}
-.bz-done{margin-top:12px;font-size:12.5px;color:var(--green);display:none}
-.bz-decide.decided .bz-btns{display:none}
-.bz-decide.decided .bz-done{display:block}
+.bz-btn.pressed{transform:scale(.96);box-shadow:0 0 0 4px rgba(248,246,241,.25)}
+.bz-done{margin-top:12px;align-self:center;font-size:12.5px;color:var(--green);opacity:0;visibility:hidden}
+.bz-decide.decided .bz-btns{opacity:0;visibility:hidden}
+.bz-decide.decided .bz-done{opacity:1;visibility:visible}
 
 @media (max-width:420px){
   .bz-dots{display:none}
@@ -394,16 +390,12 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   .bz-body{padding:16px 14px 18px}
   .bz-step{column-gap:10px}
   .bz-remit{grid-template-columns:1fr;padding:12px 14px}
-  .bz-meta{justify-self:start;order:2}
-  .bz-remit > div{order:3}
-  .bz-amt{order:4}
   .bz-row{grid-template-columns:22px 1fr}
   .bz-src{grid-column:2}
   .bz-row span:last-child{grid-column:2}
   .bz-amt{font-size:20px}
   /* Additions to the reference for narrow screens */
   .bz-row{row-gap:3px}
-  .bz-who{margin-left:0;flex-basis:100%}
 }
 /* Very narrow phones: let the ILLUSTRATIVE tag drop under the title instead of being cut off */
 @media (max-width:360px){
@@ -775,7 +767,7 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   height: 1.4rem;
   border-radius: 50%;
   color: #fff;
-  background: var(--green);
+  background: var(--ink);
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -912,7 +904,7 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   height: 3rem;
   border-radius: 50%;
   color: #fff;
-  background: var(--green);
+  background: var(--ink);
   font-size: 1.4rem;
   font-weight: 800;
 }
@@ -1013,13 +1005,6 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
 
 /* ---------- Responsive ---------- */
 
-/* Wide: copy left, mockup right */
-@media (min-width: 1100px) {
-  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 4rem; }
-  .hero h1 { font-size: clamp(3rem, 4.6vw, 4.5rem); }
-  .hero { padding-top: 3.5rem; padding-bottom: 5rem; }
-}
-
 /* Tablet */
 @media (max-width: 1050px) {
   .shell { width: min(100% - 2.5rem, 920px); }
@@ -1031,6 +1016,19 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   .offer__copy h2 { max-width: 20ch; }
   .sf__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sf__brand { grid-column: 1 / -1; }
+}
+
+/* Desktop (≥1024px): hero is two columns, copy left, mockup right, top-aligned.
+   Comes after the tablet block so it wins in the 1024–1050px overlap. */
+@media (min-width: 1024px) {
+  /* Same page width everywhere from here up, so the logo and hero text share a left edge. */
+  .shell,
+  .sf__shell { width: min(100% - 3rem, 1200px); }
+  .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; gap: 3rem; }
+  .hero__visual { max-width: none; }
+  /* Tracks the text column (0.55 × (shell − gap)) so "Get back what retailers take." stays on one line. */
+  .hero h1 { font-size: clamp(2.25rem, calc(4.26vw - 4.1px), 3rem); }
+  .hero { padding-top: 3.5rem; padding-bottom: 5rem; }
 }
 
 /* Steps stack before they get cramped */
@@ -1083,8 +1081,8 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   .main-nav .button { margin: 0.4rem 0.2rem 0.2rem; min-height: 3rem; font-size: 0.95rem; }
 
   .hero { padding-top: 2.75rem; padding-bottom: 4rem; }
-  .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
-  .hero__actions .button { width: 100%; }
+  /* Two lines wherever the text column allows it (≈550px+); on phones it wraps, with a 2.5rem floor. */
+  .hero h1 { font-size: clamp(2.5rem, calc((min(100vw, 632px) - 2rem) / 12.9), 3rem); }
 
   .deduction-cards,
   .charge__grid { grid-template-columns: 1fr; }
@@ -1100,6 +1098,11 @@ h1 em, h2 em { font-style: italic; font-synthesis: style; letter-spacing: -0.035
   .offer__channel-links .button { flex: 1 1 100%; }
 
   .faq-item__button { font-size: 1.1rem; }
+}
+
+/* Phones: the hero buttons no longer fit side by side, so they stack at full width */
+@media (max-width: 480px) {
+  .hero__actions .button { width: 100%; }
 }
 
 @media (max-width: 640px) {
