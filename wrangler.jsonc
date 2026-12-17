@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buyisa",
+  "compatibility_date": "2026-12-01",
+  // Static site only: everything is served straight from dist/ (run `npm run build` first).
+  "assets": {
+    "directory": "dist"
+  }
+}
